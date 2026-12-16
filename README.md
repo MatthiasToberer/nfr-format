@@ -43,3 +43,9 @@ npx ajv-cli validate --spec=draft2020 -s schema.json -d roll.json
 
 Proposals and questions: GitHub issues, [r/Negativicer](https://www.reddit.com/r/Negativicer/)
 or support@negativicer.com.
+
+## License
+
+The specification text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+the JSON Schema and examples are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Implementing NFR needs no permission. See [LICENSE](LICENSE).

@@ -1,0 +1,12 @@
+NFR – Negative Film Roll format
+
+- SPEC.md and README.md are licensed under Creative Commons Attribution 4.0
+  International (CC BY 4.0), see LICENSE-CC-BY-4.0.txt.
+  https://creativecommons.org/licenses/by/4.0/
+
+- schema.json and everything in example/ are dedicated to the public domain under
+  CC0 1.0 Universal, see LICENSE-CC0-1.0.txt. Copy them into your own code freely.
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Implementing the format (reading or writing .nfr files) needs no permission and
+no attribution.
