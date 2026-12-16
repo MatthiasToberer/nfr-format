@@ -35,7 +35,7 @@ frames/02.jpg
 - `roll.json` MUST be at the root of the archive.
 - Picture paths are given in the JSON (`frames[].image`) and are relative to the archive root, using
   `/` as separator. Writers SHOULD use `frames/NN.jpg` with the frame number padded to two digits.
-- Pictures SHOULD be JPEG, which every reader can decode. JPEG XL (`.jxl`), PNG and HEIC MAY be used; the file extension names the format. Readers MUST NOT fail when a picture is
+- Pictures MUST be JPEG (`.jpg`), so every reader can decode them. Other formats may be allowed in a later version. Readers MUST NOT fail when a picture is
   missing or cannot be decoded.
 - Writers MAY add further files (e.g. a PDF of the roll as `roll.pdf`). Readers MUST ignore files
   they do not know.
