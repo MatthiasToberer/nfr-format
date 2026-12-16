@@ -28,7 +28,7 @@ Anyone may read and write it without asking or paying.
 |---|---|
 | [Negativicer](https://negativicer.com) (iOS) | writes |
 | [NegPy](https://github.com/MatthiasToberer/NegPy) | reads |
-| [lightcraft](https://github.com/MatthiasToberer/lightcraft) | reading planned |
+| [lightcraft](https://github.com/MatthiasToberer/lightcraft/tree/negativicer-roll-data) | reads |
 
 Using NFR in your app? Open an issue or pull request to be listed here.
 
