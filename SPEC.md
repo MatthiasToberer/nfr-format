@@ -1,4 +1,4 @@
-# Open Film Roll Format – Specification 1.0 (draft)
+# NFR – Negative Film Roll Format, Specification 1.0 (draft)
 
 A file format for the record of one roll of film: the camera, lens and film it was shot with, every
 frame with its exposure settings, metering, place and a reference picture, and how it was developed.
@@ -16,14 +16,14 @@ The key words MUST, SHOULD and MAY are used as in RFC 2119.
 
 | | |
 |---|---|
-| Extension | `.filmroll` |
-| Media type | `application/vnd.filmroll+zip` |
-| Apple UTI | `com.negativicer.filmroll`, conforming to `public.zip-archive` and `public.data` |
+| Extension | `.nfr` (N-F-R; not to be confused with `.nrf`) |
+| Media type | `application/vnd.nfr+zip` |
+| Apple UTI | `com.negativicer.nfr`, conforming to `public.zip-archive` and `public.data` |
 | Plain variant | `roll.json` on its own, without pictures (see 1.2) |
 
 ### 1.1 Package
 
-A `.filmroll` file is a ZIP archive (deflate or stored, no encryption) with this layout:
+An `.nfr` file is a ZIP archive (deflate or stored, no encryption) with this layout:
 
 ```
 roll.json            required – the record, UTF-8 JSON
@@ -42,7 +42,7 @@ frames/02.jpg
 
 ### 1.2 Plain JSON
 
-An app that has no pictures MAY write `roll.json` alone with the extension `.filmroll.json`. It is
+An app that has no pictures MAY write `roll.json` alone with the extension `.nfr.json`. It is
 the same document; `image` fields are then absent.
 
 ## 2. Conventions
@@ -62,7 +62,7 @@ the same document; `image` fields are then absent.
 
 ```json
 {
-  "format": "filmroll",
+  "format": "nfr",
   "specVersion": "1.0",
   "generator": { … },
   "exportedAt": "…",
@@ -79,7 +79,7 @@ the same document; `image` fields are then absent.
 
 | Field | Type | Req. | Meaning |
 |---|---|---|---|
-| `format` | string | yes | Always `"filmroll"`. |
+| `format` | string | yes | Always `"nfr"`. |
 | `specVersion` | string | yes | Version of this specification, `"MAJOR.MINOR"`. See 9. |
 | `generator` | object | yes | The app that wrote the file. |
 | `exportedAt` | date | yes | When the file was written. |
@@ -315,7 +315,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 
 ## 10. Checklist for writers
 
-1. Use the `.filmroll` extension and the ZIP layout of 1.1.
+1. Use the `.nfr` extension and the ZIP layout of 1.1.
 2. Fill `format`, `specVersion`, `generator`, `exportedAt`, `roll.id` and `frames[].number`.
 3. Give dates with a time-zone offset and numbers without units.
 4. Give EV at ISO 100.
@@ -323,7 +323,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 
 ## 11. Checklist for readers
 
-1. Accept a `.filmroll` package and a plain `.filmroll.json`.
+1. Accept an `.nfr` package and a plain `.nfr.json`.
 2. Check `format` and the major version.
 3. Ignore unknown fields, files, enum values and extensions.
 4. Recognise a roll imported before by `roll.id`.

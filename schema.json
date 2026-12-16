@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://negativicer.com/filmroll/1.0/schema.json",
-  "title": "Open Film Roll Format 1.0 – roll.json",
+  "$id": "https://negativicer.com/nfr/1.0/schema.json",
+  "title": "NFR – Negative Film Roll Format 1.0 – roll.json",
   "type": "object",
   "required": ["format", "specVersion", "generator", "exportedAt", "roll", "frames"],
   "properties": {
-    "format": { "const": "filmroll" },
+    "format": { "const": "nfr" },
     "specVersion": { "type": "string", "pattern": "^1\\.[0-9]+$" },
     "generator": {
       "type": "object",
