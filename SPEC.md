@@ -193,6 +193,7 @@ Corrected time for metered times above `thresholdSeconds`:
 | `developer` | string | no | e.g. `"Rodinal"`. |
 | `dilution` | string | no | e.g. `"1+50"`. |
 | `pushPullStops` | number | no | `+1` push one stop, `-1` pull one stop. |
+| `zoneDevelopment` | integer | no | Zone System development: `1` for N+1, `-1` for N−1. |
 | `timeMinutes` | number | no | Developer time. |
 | `temperatureC` | number | no | Developer temperature. |
 | `agitation` | string | no | Free text. |

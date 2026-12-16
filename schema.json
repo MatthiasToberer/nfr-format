@@ -106,6 +106,7 @@
         "developer": { "type": "string" },
         "dilution": { "type": "string" },
         "pushPullStops": { "type": "number" },
+        "zoneDevelopment": { "type": "integer" },
         "timeMinutes": { "type": "number", "exclusiveMinimum": 0 },
         "temperatureC": { "type": "number" },
         "agitation": { "type": "string" },
