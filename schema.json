@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://negativicer.com/filmroll/1.0/schema.json",
+  "title": "Open Film Roll Format 1.0 – roll.json",
+  "type": "object",
+  "required": ["format", "specVersion", "generator", "exportedAt", "roll", "frames"],
+  "properties": {
+    "format": { "const": "filmroll" },
+    "specVersion": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "exportedAt": { "$ref": "#/$defs/date" },
+    "roll": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "number": { "type": "integer" },
+        "title": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "capacity": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["loaded", "exposed", "inDevelopment", "developed"] },
+        "loadedAt": { "$ref": "#/$defs/date" },
+        "finishedAt": { "$ref": "#/$defs/date" },
+        "ratedISO": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "name": { "type": "string" },
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "format": { "type": "string" },
+        "shutterSpeeds": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 } },
+        "bulb": { "type": "boolean" },
+        "shutterMeasurements": { "$ref": "#/$defs/shutterMeasurements" }
+      }
+    },
+    "lenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/uuid" },
+          "name": { "type": "string" },
+          "make": { "type": "string" },
+          "focalLengthMM": { "type": "number", "exclusiveMinimum": 0 },
+          "focalLengthMaxMM": { "type": "number", "exclusiveMinimum": 0 },
+          "maxAperture": { "type": "number", "exclusiveMinimum": 0 },
+          "minAperture": { "type": "number", "exclusiveMinimum": 0 },
+          "filterMount": { "type": "string" },
+          "shutterMeasurements": { "$ref": "#/$defs/shutterMeasurements" }
+        }
+      }
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/uuid" },
+          "name": { "type": "string" },
+          "factorEV": { "type": "number" },
+          "mount": { "type": "string" }
+        }
+      }
+    },
+    "film": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "brand": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["bwNegative", "colorNegative", "colorSlide", "bwSlide", "instant", "other"] },
+        "boxISO": { "type": "number", "exclusiveMinimum": 0 },
+        "expiresAt": { "$ref": "#/$defs/date" },
+        "reciprocity": {
+          "type": "object",
+          "required": ["exponent"],
+          "properties": {
+            "thresholdSeconds": { "type": "number", "exclusiveMinimum": 0 },
+            "exponent": { "type": "number", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "development": {
+      "type": "object",
+      "properties": {
+        "process": { "enum": ["bw", "c41", "e6", "ecn2", "other"] },
+        "developer": { "type": "string" },
+        "dilution": { "type": "string" },
+        "pushPullStops": { "type": "number" },
+        "timeMinutes": { "type": "number", "exclusiveMinimum": 0 },
+        "temperatureC": { "type": "number" },
+        "agitation": { "type": "string" },
+        "developedAt": { "$ref": "#/$defs/date" },
+        "lab": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number"],
+        "properties": {
+          "id": { "$ref": "#/$defs/uuid" },
+          "number": { "type": "integer", "minimum": 0 },
+          "takenAt": { "$ref": "#/$defs/date" },
+          "blank": { "type": "boolean" },
+          "lensId": { "$ref": "#/$defs/uuid" },
+          "focalLengthMM": { "type": "number", "exclusiveMinimum": 0 },
+          "aperture": { "type": "number", "exclusiveMinimum": 0 },
+          "shutterSeconds": { "type": "number", "exclusiveMinimum": 0 },
+          "shutterLabel": { "type": "string" },
+          "iso": { "type": "number", "exclusiveMinimum": 0 },
+          "exposureCompensationEV": { "type": "number" },
+          "filterIds": { "type": "array", "items": { "$ref": "#/$defs/uuid" } },
+          "metering": {
+            "type": "object",
+            "required": ["ev100"],
+            "properties": {
+              "mode": { "enum": ["average", "centerWeighted", "spot", "multiSpot", "incident"] },
+              "ev100": { "type": "number" },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["ev100"],
+                  "properties": {
+                    "ev100": { "type": "number" },
+                    "zone": { "type": "integer", "minimum": 0, "maximum": 10 },
+                    "x": { "type": "number" },
+                    "y": { "type": "number" },
+                    "size": { "type": "number", "exclusiveMinimum": 0 }
+                  }
+                }
+              }
+            }
+          },
+          "location": {
+            "type": "object",
+            "required": ["latitude", "longitude"],
+            "properties": {
+              "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+              "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+              "altitudeM": { "type": "number" },
+              "accuracyM": { "type": "number", "minimum": 0 },
+              "name": { "type": "string" }
+            }
+          },
+          "image": { "type": "string" },
+          "imageFrame": {
+            "type": "object",
+            "required": ["x", "y", "width", "height"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "width": { "type": "number", "exclusiveMinimum": 0 },
+              "height": { "type": "number", "exclusiveMinimum": 0 },
+              "landscape": { "type": "boolean" }
+            }
+          },
+          "title": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "extensions": { "type": "object" }
+  },
+  "$defs": {
+    "uuid": { "type": "string", "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$" },
+    "date": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$" },
+    "shutterMeasurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nominalSeconds", "measuredSeconds"],
+        "properties": {
+          "nominalSeconds": { "type": "number", "exclusiveMinimum": 0 },
+          "measuredSeconds": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 } },
+          "measuredAt": { "$ref": "#/$defs/date" },
+          "method": { "type": "string" }
+        }
+      }
+    }
+  }
+}
