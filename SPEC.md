@@ -329,7 +329,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 3. Ignore unknown fields, files, enum values and extensions.
 4. Recognise a roll imported before by `roll.id`.
 
-## Files in this folder
+## Files in this repository
 
 - `SPEC.md` – this document
 - `schema.json` – JSON Schema (draft 2020-12) for `roll.json`
