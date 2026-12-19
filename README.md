@@ -14,7 +14,7 @@ Anyone may read and write it without asking or paying.
 | Container | ZIP with `roll.json` at the root and optional `frames/NN.jpg` |
 | Media type | `application/vnd.nfr+zip` |
 | Apple UTI | `com.negativicer.nfr` |
-| Version | 1.0 (draft) |
+| Version | 1.1 (draft) |
 
 ## Contents
 
@@ -29,6 +29,7 @@ Anyone may read and write it without asking or paying.
 | [Negativicer](https://negativicer.com) (iOS) | writes |
 | [NegPy](https://github.com/MatthiasToberer/NegPy) | reads |
 | [lightcraft](https://github.com/MatthiasToberer/lightcraft/tree/negativicer-roll-data) | reads |
+| [DumbConvert](https://github.com/MatthiasToberer/dumbconvert/tree/nfr-import) | reads (test, branch `nfr-import`): pairs scans with frames, prints frames as metered |
 
 Using NFR in your app? Open an issue or pull request to be listed here.
 

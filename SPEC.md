@@ -1,4 +1,4 @@
-# NFR – Negative Film Roll Format, Specification 1.0 (draft)
+# NFR – Negative Film Roll Format, Specification 1.1 (draft)
 
 A file format for the record of one roll of film: the camera, lens and film it was shot with, every
 frame with its exposure settings, metering, place and a reference picture, and how it was developed.
@@ -63,7 +63,7 @@ the same document; `image` fields are then absent.
 ```json
 {
   "format": "nfr",
-  "specVersion": "1.0",
+  "specVersion": "1.1",
   "generator": { … },
   "exportedAt": "…",
   "roll": { … },
@@ -215,7 +215,7 @@ Corrected time for metered times above `thresholdSeconds`:
 | `shutterSeconds` | number | no | Speed set, in seconds; `0.004` for 1/250. For bulb the time held open. |
 | `shutterLabel` | string | no | As shown to the user, e.g. `"1/250"`, `"B 12s"`. |
 | `iso` | number | no | ISO the meter was set to. |
-| `exposureCompensationEV` | number | no | Compensation the user applied on purpose, in EV. |
+| `exposureCompensationEV` | number | no | Compensation the user applied on purpose, in stops: positive gives the film **more** light (like `+1` on a camera's dial), negative less. Since 1.1; see 4.4. |
 | `filterIds` | array of UUID | no | Filters on the lens, from `filters`. |
 | `metering` | object | no | What the meter saw, see 4.1. |
 | `location` | object | no | Where, see 4.2. |
@@ -240,7 +240,7 @@ the value at the frame's ISO adds `log2(iso / 100)`.
 | Field | Type | Req. | Meaning |
 |---|---|---|---|
 | `ev100` | number | yes | Reading at this point. |
-| `zone` | integer | no | Zone System placement, 0–10. |
+| `zone` | integer | no | Zone System placement, 0–10: the zone the user **wanted** this point in. The zone it got on the film follows from the readings, see 4.4. |
 | `x`, `y` | number | no | Position in the reference picture, 0…1, origin top left. |
 | `size` | number | no | Spot diameter as a fraction of the picture's short side. |
 
@@ -265,6 +265,28 @@ Values outside 0…1 mean the film frame reaches beyond the picture.
 |---|---|---|---|
 | `x`, `y`, `width`, `height` | number | yes | |
 | `landscape` | boolean | no | The camera was held horizontally. |
+
+### 4.4 Exposure against the meter (informative)
+
+With `metering.ev100`, `aperture`, `shutterSeconds` and `iso` a reader can tell how a frame was exposed
+against what the meter read, without trusting a stored compensation:
+
+```
+set     = log2(aperture² / t) + Σ filters[].factorEV        (EV at the frame's ISO)
+reading = ev100 + log2(iso / 100)
+over    = reading − set                                      (stops over (+) or under (−) the meter)
+```
+
+`t` is the time the film saw: for a long exposure given extra time for reciprocity failure,
+`t = thresholdSeconds · (shutterSeconds / thresholdSeconds)^(1 / exponent)` when `shutterSeconds`
+exceeds `thresholdSeconds` (see 3.6). A point of `metering.points` got zone `5 + (point reading − set)`
+on the film; its `zone` field is where the user wanted it. Several points placed in zones that one
+exposure cannot all reach are a matter for the print: a reader may place them with the print's
+exposure and contrast.
+
+**Compensation sign.** Version 1.0 did not define the sign of `exposureCompensationEV`. Negativicer
+up to 1.1.3 wrote it with the opposite sign (positive meant less light). A reader of a file with
+`specVersion` `"1.0"` SHOULD NOT rely on its sign and SHOULD use the readings above instead.
 
 ## 5. Values
 
@@ -309,7 +331,9 @@ extension turns out to be useful to others, propose it for the next minor versio
 ## 9. Versions
 
 - `specVersion` is `MAJOR.MINOR`.
-- A **minor** version only adds optional fields or enum values. A 1.0 reader reads every 1.x file.
+- A **minor** version only adds optional fields or enum values, or defines what an earlier minor version
+  left open. A 1.0 reader reads every 1.x file.
+- 1.1 defines the sign of `frames[].exposureCompensationEV` and the meaning of `points[].zone` (4.4).
 - A **major** version changes or removes something. Readers MUST refuse a major version they do not
   know, with a message that names it.
 - Writers write the lowest version that holds their data.

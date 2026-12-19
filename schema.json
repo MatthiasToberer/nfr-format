@@ -131,7 +131,7 @@
           "shutterSeconds": { "type": "number", "exclusiveMinimum": 0 },
           "shutterLabel": { "type": "string" },
           "iso": { "type": "number", "exclusiveMinimum": 0 },
-          "exposureCompensationEV": { "type": "number" },
+          "exposureCompensationEV": { "type": "number", "description": "Stops, positive = more light (since 1.1)" },
           "filterIds": { "type": "array", "items": { "$ref": "#/$defs/uuid" } },
           "metering": {
             "type": "object",
@@ -146,7 +146,7 @@
                   "required": ["ev100"],
                   "properties": {
                     "ev100": { "type": "number" },
-                    "zone": { "type": "integer", "minimum": 0, "maximum": 10 },
+                    "zone": { "type": "integer", "minimum": 0, "maximum": 10, "description": "The zone the user wanted this point in" },
                     "x": { "type": "number" },
                     "y": { "type": "number" },
                     "size": { "type": "number", "exclusiveMinimum": 0 }
