@@ -11,10 +11,10 @@ Anyone may read and write it without asking or paying.
 | | |
 |---|---|
 | Extension | `.nfr` |
-| Container | ZIP with `roll.json` at the root and optional `frames/NN.jpg` |
+| Container | ZIP with `roll.json` at the root and optional `frames/NN.jpg` and `negatives/NN.jpg` |
 | Media type | `application/vnd.nfr+zip` |
 | Apple UTI | `com.negativicer.nfr` |
-| Version | 1.1 (draft) |
+| Version | 1.2 (draft) |
 
 ## Contents
 

@@ -1,6 +1,6 @@
 {
   "format": "nfr",
-  "specVersion": "1.1",
+  "specVersion": "1.2",
   "generator": { "name": "Negativicer", "version": "1.2.0", "url": "https://negativicer.com" },
   "exportedAt": "2026-12-16T10:12:00+01:00",
   "roll": {
@@ -11,7 +11,8 @@
     "status": "developed",
     "loadedAt": "2026-12-12T09:30:00+01:00",
     "finishedAt": "2026-12-14T16:05:00+01:00",
-    "ratedISO": 800
+    "ratedISO": 800,
+    "photographer": { "name": "Erika Mustermann", "contact": "https://example.com" }
   },
   "camera": {
     "id": "0A1B2C3D-4E5F-4061-8273-94A5B6C7D8E9",
@@ -36,6 +37,7 @@
     "name": "Tri-X 400",
     "type": "bwNegative",
     "boxISO": 400,
+    "edgePrint": "KODAK 400TX",
     "reciprocity": { "thresholdSeconds": 1, "exponent": 1.54 }
   },
   "development": {
@@ -69,7 +71,10 @@
       },
       "location": { "latitude": 48.1351, "longitude": 11.5820, "accuracyM": 12, "name": "Viktualienmarkt, München" },
       "image": "frames/01.jpg",
-      "imageFrame": { "x": 0.08, "y": 0.12, "width": 0.84, "height": 0.76, "landscape": true }
+      "imageFrame": { "x": 0.08, "y": 0.12, "width": 0.84, "height": 0.76, "landscape": true },
+      "negative": { "image": "negatives/01.jpg", "turnsLeft": 0, "edgeNumber": "1" },
+      "print": { "description": "Fibre-based 30 × 40 cm", "edition": "3 of 10" },
+      "title": "Market in the rain"
     },
     {
       "number": 2,

@@ -1,4 +1,4 @@
-# NFR – Negative Film Roll Format, Specification 1.1 (draft)
+# NFR – Negative Film Roll Format, Specification 1.2 (draft)
 
 A file format for the record of one roll of film: the camera, lens and film it was shot with, every
 frame with its exposure settings, metering, place and a reference picture, and how it was developed.
@@ -30,11 +30,14 @@ roll.json            required – the record, UTF-8 JSON
 frames/01.jpg        optional – one reference picture per frame
 frames/02.jpg
 …
+negatives/01.jpg     optional – the developed negative of a frame (since 1.2)
+…
 ```
 
 - `roll.json` MUST be at the root of the archive.
 - Picture paths are given in the JSON (`frames[].image`) and are relative to the archive root, using
-  `/` as separator. Writers SHOULD use `frames/NN.jpg` with the frame number padded to two digits.
+  `/` as separator. Writers SHOULD use `frames/NN.jpg`, and `negatives/NN.jpg` for
+  `frames[].negative.image`, with the frame number padded to two digits.
 - Pictures MUST be JPEG (`.jpg`), so every reader can decode them. Other formats may be allowed in a later version. Readers MUST NOT fail when a picture is
   missing or cannot be decoded.
 - Writers MAY add further files (e.g. a PDF of the roll as `roll.pdf`). Readers MUST ignore files
@@ -63,7 +66,7 @@ the same document; `image` fields are then absent.
 ```json
 {
   "format": "nfr",
-  "specVersion": "1.1",
+  "specVersion": "1.2",
   "generator": { … },
   "exportedAt": "…",
   "roll": { … },
@@ -114,6 +117,7 @@ the same document; `image` fields are then absent.
 | `loadedAt` | date | no | When the film went into the camera. |
 | `finishedAt` | date | no | When the last frame was taken or the roll was taken out. |
 | `ratedISO` | number | no | ISO the whole roll was exposed at, if different from the box speed (push/pull). |
+| `photographer` | object | no | Who took the pictures: `name` (string) and `contact` (string, e.g. a web page), both optional. Since 1.2. |
 
 ### 3.3 camera
 
@@ -172,6 +176,7 @@ A leaf shutter belongs to the lens: such measurements go into `lenses[].shutterM
 | `name` | string | yes | e.g. `"Tri-X 400"`. |
 | `type` | string | no | `bwNegative`, `colorNegative`, `colorSlide`, `bwSlide`, `instant`, `other`. |
 | `boxISO` | number | no | Box speed. |
+| `edgePrint` | string | no | The film's name as printed on its edge, e.g. `"AGFAPHOTO APX 400"`. It may differ from `name` where a film is sold under several names. Since 1.2. |
 | `expiresAt` | date | no | Expiry date printed on the box. |
 | `reciprocity` | object | no | See 3.6.1. |
 
@@ -221,6 +226,9 @@ Corrected time for metered times above `thresholdSeconds`:
 | `location` | object | no | Where, see 4.2. |
 | `image` | string | no | Path of the reference picture in the package. |
 | `imageFrame` | object | no | Part of the picture the film frame covers, see 4.3. |
+| `negative` | object | no | The developed negative of this frame, see 4.5. Since 1.2. |
+| `print` | object | no | The print made of it: `description` (string, e.g. `"Fibre-based 30 × 40 cm"`) and `edition` (string, e.g. `"3 of 10"`), both optional. Since 1.2. |
+| `place` | string | no | Where, in words, for a frame without coordinates; with coordinates `location.name` says it. Since 1.2. |
 | `title` | string | no | |
 | `notes` | string | no | |
 
@@ -288,6 +296,19 @@ exposure and contrast.
 up to 1.1.3 wrote it with the opposite sign (positive meant less light). A reader of a file with
 `specVersion` `"1.0"` SHOULD NOT rely on its sign and SHOULD use the readings above instead.
 
+### 4.5 negative
+
+A photo of the frame's negative, taken after development, for example on a light table. It shows
+which piece of film a frame is, and lets a reader set the finished picture beside its negative.
+
+| Field | Type | Req. | Meaning |
+|---|---|---|---|
+| `image` | string | yes | Path of the picture in the package. It SHOULD show the film's edges, the film lying across. It is a photo of the film as it is: not inverted, not mirrored, not turned upright. |
+| `turnsLeft` | integer | no | Quarter turns counter-clockwise (0–3) that put the picture upright. Default 0. |
+| `edgeNumber` | string | no | The number printed on the film's edge at this frame, e.g. `"14"`, `"00"`. It need not equal `number`. |
+
+A reader that inverts the picture gets a small preview, not a scan.
+
 ## 5. Values
 
 ### 5.1 camera.format
@@ -313,7 +334,7 @@ Each sheet is a frame. `roll.number` and `frames[].number` MAY then name the hol
 ## 7. Privacy
 
 The file contains what the user wrote and where they were. Writers SHOULD show the user what will be
-exported, and MUST let them leave out location data and pictures.
+exported, and MUST let them leave out location data, pictures and the photographer's name.
 
 ## 8. Extensions
 
@@ -333,6 +354,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 - `specVersion` is `MAJOR.MINOR`.
 - A **minor** version only adds optional fields or enum values, or defines what an earlier minor version
   left open. A 1.0 reader reads every 1.x file.
+- 1.2 adds `frames[].negative`, `frames[].print`, `frames[].place`, `film.edgePrint` and `roll.photographer`.
 - 1.1 defines the sign of `frames[].exposureCompensationEV` and the meaning of `points[].zone` (4.4).
 - A **major** version changes or removes something. Readers MUST refuse a major version they do not
   know, with a message that names it.

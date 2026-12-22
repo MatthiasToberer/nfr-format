@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://negativicer.com/nfr/1.0/schema.json",
-  "title": "NFR – Negative Film Roll Format 1.0 – roll.json",
+  "title": "NFR – Negative Film Roll Format 1.2 – roll.json",
   "type": "object",
   "required": ["format", "specVersion", "generator", "exportedAt", "roll", "frames"],
   "properties": {
@@ -30,7 +30,12 @@
         "status": { "enum": ["loaded", "exposed", "inDevelopment", "developed"] },
         "loadedAt": { "$ref": "#/$defs/date" },
         "finishedAt": { "$ref": "#/$defs/date" },
-        "ratedISO": { "type": "number", "exclusiveMinimum": 0 }
+        "ratedISO": { "type": "number", "exclusiveMinimum": 0 },
+        "photographer": {
+          "type": "object",
+          "description": "Since 1.2",
+          "properties": { "name": { "type": "string" }, "contact": { "type": "string" } }
+        }
       }
     },
     "camera": {
@@ -88,6 +93,7 @@
         "name": { "type": "string" },
         "type": { "enum": ["bwNegative", "colorNegative", "colorSlide", "bwSlide", "instant", "other"] },
         "boxISO": { "type": "number", "exclusiveMinimum": 0 },
+        "edgePrint": { "type": "string", "description": "Since 1.2" },
         "expiresAt": { "$ref": "#/$defs/date" },
         "reciprocity": {
           "type": "object",
@@ -178,6 +184,22 @@
               "landscape": { "type": "boolean" }
             }
           },
+          "negative": {
+            "type": "object",
+            "description": "Photo of the developed negative, as it is (since 1.2)",
+            "required": ["image"],
+            "properties": {
+              "image": { "type": "string" },
+              "turnsLeft": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "edgeNumber": { "type": "string" }
+            }
+          },
+          "print": {
+            "type": "object",
+            "description": "Since 1.2",
+            "properties": { "description": { "type": "string" }, "edition": { "type": "string" } }
+          },
+          "place": { "type": "string", "description": "Since 1.2" },
           "title": { "type": "string" },
           "notes": { "type": "string" }
         }
