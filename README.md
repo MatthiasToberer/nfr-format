@@ -21,6 +21,11 @@ Anyone may read and write it without asking or paying.
 - [`SPEC.md`](SPEC.md) – the specification
 - [`schema.json`](schema.json) – JSON Schema (draft 2020-12) for `roll.json`
 - [`example/roll.json`](example/roll.json) – a complete example roll
+- [`example/Negativicer-Rolle-1.nfr`](example/Negativicer-Rolle-1.nfr) – a real 6×6 roll, 12 frames with phone photos
+- [`example/Negativicer-Rolle-2.nfr`](example/Negativicer-Rolle-2.nfr) – a real 35mm roll, 36 frames with phone photos,
+  and the [scanned negatives](example/Negativicer-Rolle-2-scans) that belong to it
+
+The locations in the two rolls are made up: UNESCO World Heritage sites in Germany, not where the photos were taken.
 
 ## Implementations
 
