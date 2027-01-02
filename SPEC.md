@@ -1,4 +1,4 @@
-# NFR – Negative Film Roll Format, Specification 1.2 (draft)
+# NFR – Negative Film Roll Format, Specification 1.3 (draft)
 
 A file format for the record of one roll of film: the camera, lens and film it was shot with, every
 frame with its exposure settings, metering, place and a reference picture, and how it was developed.
@@ -66,7 +66,7 @@ the same document; `image` fields are then absent.
 ```json
 {
   "format": "nfr",
-  "specVersion": "1.2",
+  "specVersion": "1.3",
   "generator": { … },
   "exportedAt": "…",
   "roll": { … },
@@ -222,6 +222,7 @@ Corrected time for metered times above `thresholdSeconds`:
 | `iso` | number | no | ISO the meter was set to. |
 | `exposureCompensationEV` | number | no | Compensation the user applied on purpose, in stops: positive gives the film **more** light (like `+1` on a camera's dial), negative less. Since 1.1; see 4.4. |
 | `filterIds` | array of UUID | no | Filters on the lens, from `filters`. |
+| `bellows` | object | no | The lens was racked out for a near subject, and the exposure allowed for it, see 4.6. Since 1.3. |
 | `metering` | object | no | What the meter saw, see 4.1. |
 | `location` | object | no | Where, see 4.2. |
 | `image` | string | no | Path of the reference picture in the package. |
@@ -280,7 +281,7 @@ With `metering.ev100`, `aperture`, `shutterSeconds` and `iso` a reader can tell 
 against what the meter read, without trusting a stored compensation:
 
 ```
-set     = log2(aperture² / t) + Σ filters[].factorEV        (EV at the frame's ISO)
+set     = log2(aperture² / t) + Σ filters[].factorEV + bellows.factorEV      (EV at the frame's ISO)
 reading = ev100 + log2(iso / 100)
 over    = reading − set                                      (stops over (+) or under (−) the meter)
 ```
@@ -308,6 +309,23 @@ which piece of film a frame is, and lets a reader set the finished picture besid
 | `edgeNumber` | string | no | The number printed on the film's edge at this frame, e.g. `"14"`, `"00"`. It need not equal `number`. |
 
 A reader that inverts the picture gets a small preview, not a scan.
+
+### 4.6 bellows
+
+Far from the film a lens spreads its light over a wider circle, so a near subject needs more exposure
+than a meter beside the camera says: with a view camera's bellows, a macro lens or extension tubes.
+
+| Field | Type | Req. | Meaning |
+|---|---|---|---|
+| `factorEV` | number | yes | The exposure it needs, in EV (stops), 0 or more. Counted like a filter's `factorEV`, see 4.4. |
+| `extensionMM` | number | no | Distance from the lens to the film, if that was measured. |
+| `scale` | number | no | Size on the film divided by the size of the subject, if that was given: `0.25` for 1:4, `1` for life size. |
+
+`factorEV` is `2 · log2(extensionMM / focal length)` or `2 · log2(1 + scale)`. Readers use `factorEV` and
+SHOULD NOT work it out again: for a telephoto lens the first formula is only an approximation.
+
+A writer whose meter reads through the lens already has the loss in its reading and leaves `bellows` out.
+It is not part of `exposureCompensationEV`.
 
 ## 5. Values
 
@@ -354,6 +372,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 - `specVersion` is `MAJOR.MINOR`.
 - A **minor** version only adds optional fields or enum values, or defines what an earlier minor version
   left open. A 1.0 reader reads every 1.x file.
+- 1.3 adds `frames[].bellows` and counts it in 4.4.
 - 1.2 adds `frames[].negative`, `frames[].print`, `frames[].place`, `film.edgePrint` and `roll.photographer`.
 - 1.1 defines the sign of `frames[].exposureCompensationEV` and the meaning of `points[].zone` (4.4).
 - A **major** version changes or removes something. Readers MUST refuse a major version they do not

@@ -14,7 +14,7 @@ Anyone may read and write it without asking or paying.
 | Container | ZIP with `roll.json` at the root and optional `frames/NN.jpg` and `negatives/NN.jpg` |
 | Media type | `application/vnd.nfr+zip` |
 | Apple UTI | `com.negativicer.nfr` |
-| Version | 1.2 (draft) |
+| Version | 1.3 (draft) |
 
 ## Contents
 

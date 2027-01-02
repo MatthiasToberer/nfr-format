@@ -61,6 +61,7 @@ still conforms to [`SPEC.md`](SPEC.md). Colors, fonts, spacing and controls are 
 | Exposure | `shutterSeconds`, `aperture`, `iso`, `exposureCompensationEV` | `1/250s f/8 ISO 400 +1 EV`; no compensation when it is 0 |
 | Shutter | `shutterMeasurements` (3.3.1) | `measured 1/210s` |
 | Filters | `filterIds` | names, separated by commas |
+| Bellows | `bellows` (4.6) | `300 mm, +2 EV` or `1:4, +0.6 EV`; one decimal at most, no row for 0 EV |
 | Metered | 4.4, *over* | `+0.4 stops from the meter`; + is more light on the film |
 | Spots | `metering.points` | one line each: `1: Zone 3, 6.2 on the film` |
 | Camera | `camera.name` | |
