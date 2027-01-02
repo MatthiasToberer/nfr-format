@@ -68,8 +68,9 @@ still conforms to [`SPEC.md`](SPEC.md). Colors, fonts, spacing and controls are 
 | Lens | `lensId`, `focalLengthMM` | `Yashica ML 50mm f/1.9` |
 | Place | `location.name`, else `place`, else the coordinates | `Bamberg Cathedral` or `49.890700, 10.882600` |
 | Film | `film.brand`, `film.name` | `Kodak Tri-X 400`; the brand once |
+| Holder | `holder` | `3A` |
 | Process | `development.process` | `B&W`, `C-41`, `E-6`, `ECN-2` |
-| Development | `development` | `Rodinal 1+50, 16 min, 20 °C, push 1`, and `N+1` for Zone System development |
+| Development | `development` | `Rodinal 1+50, 16 min, 20 °C, push 1`, and `N+1` for Zone System development; what the frame's own `development` has goes first (4.7) |
 | Developed | `development.developedAt` | `2026-12-15` |
 | Lab | `development.lab` | |
 | Development notes | `development.notes` | |

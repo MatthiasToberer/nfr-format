@@ -22,6 +22,7 @@ Anyone may read and write it without asking or paying.
 - [`schema.json`](schema.json) – JSON Schema (draft 2020-12) for `roll.json`
 - [`PANEL.md`](PANEL.md) – how to show a roll in an app, so that it looks alike everywhere (recommended)
 - [`example/roll.json`](example/roll.json) – a complete example roll
+- [`example/sheets.json`](example/sheets.json) – a set of 4×5 sheets, one developed to N+1
 - [`example/Negativicer-Rolle-1.nfr`](example/Negativicer-Rolle-1.nfr) – a real 6×6 roll, 12 frames with phone photos
 - [`example/Negativicer-Rolle-2.nfr`](example/Negativicer-Rolle-2.nfr) – a real 35mm roll, 36 frames with phone photos,
   and the [scanned negatives](example/Negativicer-Rolle-2-scans) that belong to it

@@ -149,6 +149,8 @@
               "scale": { "type": "number", "exclusiveMinimum": 0, "description": "Size on film / size of the subject" }
             }
           },
+          "holder": { "type": "string", "description": "Sheet film: holder and side, e.g. 3A (since 1.3)" },
+          "development": { "$ref": "#/properties/development", "description": "What differs from the roll's (since 1.3)" },
           "metering": {
             "type": "object",
             "required": ["ev100"],

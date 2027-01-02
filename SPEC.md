@@ -223,6 +223,8 @@ Corrected time for metered times above `thresholdSeconds`:
 | `exposureCompensationEV` | number | no | Compensation the user applied on purpose, in stops: positive gives the film **more** light (like `+1` on a camera's dial), negative less. Since 1.1; see 4.4. |
 | `filterIds` | array of UUID | no | Filters on the lens, from `filters`. |
 | `bellows` | object | no | The lens was racked out for a near subject, and the exposure allowed for it, see 4.6. Since 1.3. |
+| `holder` | string | no | Sheet film: the holder and its side, as written on it, e.g. `"3A"`. See 6. Since 1.3. |
+| `development` | object | no | How this frame was developed, where that differs from the roll, see 4.7. Since 1.3. |
 | `metering` | object | no | What the meter saw, see 4.1. |
 | `location` | object | no | Where, see 4.2. |
 | `image` | string | no | Path of the reference picture in the package. |
@@ -327,6 +329,12 @@ SHOULD NOT work it out again: for a telephoto lens the first formula is only an 
 A writer whose meter reads through the lens already has the loss in its reading and leaves `bellows` out.
 It is not part of `exposureCompensationEV`.
 
+### 4.7 development
+
+Sheets are often developed one by one, a contrasty subject to N−1 and a flat one to N+1. A frame's
+`development` has the fields of 3.7 and holds only what differs: a field it has replaces the roll's, also
+with `0`, and every other field is the roll's. Without it the frame was developed like the roll.
+
 ## 5. Values
 
 ### 5.1 camera.format
@@ -347,7 +355,11 @@ New values may be added in minor versions. A reader that meets an unknown value 
 ## 6. Sheet film and single exposures
 
 A box of sheet film or a set of holders is one `roll` with `capacity` set to the number of sheets.
-Each sheet is a frame. `roll.number` and `frames[].number` MAY then name the holder.
+Each sheet is a frame, numbered in the order the sheets were exposed. `frames[].holder` says which holder
+and side it was in, which is how a sheet is found again in the darkroom. A holder that was reloaded
+appears twice. `film` belongs to the roll, so sheets of two films are two rolls.
+
+[`example/sheets.json`](example/sheets.json) shows one.
 
 ## 7. Privacy
 
@@ -372,7 +384,7 @@ extension turns out to be useful to others, propose it for the next minor versio
 - `specVersion` is `MAJOR.MINOR`.
 - A **minor** version only adds optional fields or enum values, or defines what an earlier minor version
   left open. A 1.0 reader reads every 1.x file.
-- 1.3 adds `frames[].bellows` and counts it in 4.4.
+- 1.3 adds `frames[].bellows` and counts it in 4.4, and `frames[].holder` and `frames[].development` for sheet film.
 - 1.2 adds `frames[].negative`, `frames[].print`, `frames[].place`, `film.edgePrint` and `roll.photographer`.
 - 1.1 defines the sign of `frames[].exposureCompensationEV` and the meaning of `points[].zone` (4.4).
 - A **major** version changes or removes something. Readers MUST refuse a major version they do not
